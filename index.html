@@ -115,7 +115,7 @@
 
 <script>
   // Aggiungere un gioco: una riga qui sotto + covers/<slug>.jpg (screenshot 960×600).
-  // play: null = non ancora giocabile online (la card porta al codice).
+  // play: null = non ancora giocabile online (la card porta al codice). private: true = niente link al codice.
   // version: versione di riserva (package.json/CHANGELOG); se il repo ha una Release su GitHub, vince quella.
   const ORG = "https://github.com/mayday-gaming";
   const PAGES = "https://mayday-gaming.github.io";
@@ -150,13 +150,25 @@
     { slug: "ukiyo", title: "Ukiyo", genre: "zen",
       desc: "Il mercato fluttuante: aste zen e infinite in stile stampa giapponese. Ispezioni l'oggetto, sfidi tre rivali e alla fine scopri se era Cash o Trash.",
       tags: ["zen", "aste"] },
+    { slug: "murder-on-the-grid", title: "Murder on the Grid", genre: "logica",
+      desc: "Un giallo da risolvere per deduzione, in stile Agatha Christie e Cluedo: una persona per riga e per colonna, e l'assassino è l'unico nella stanza della vittima. Ogni caso è generato da zero.",
+      tags: ["logica", "giallo"] },
+    { slug: "elixir-glade", title: "Elixir Glade", genre: "zen", private: true,
+      desc: "Puzzle zen da favola: travasi gli elisir finché ogni ampolla ha un solo colore. Senza timer, con radure infinite e tutte diverse.",
+      tags: ["zen", "puzzle"] },
+    { slug: "dont-crack-up", title: "Don't Crack Up!", genre: "party", version: "0.1.0",
+      desc: "Party game comico in vista isometrica: chiuso in una stanza con altri comici, devi farli ridere senza ridere mai. Alla seconda risata sei fuori.",
+      tags: ["party", "comico"] },
+    { slug: "the-round-table", title: "Il Tavolo Rotondo", genre: "party", version: "0.1.0",
+      desc: "Gioco di carte ispirato a The Traitors: Fedeli contro Traditori attorno allo stesso tavolo. Con gli amici sullo stesso telefono o contro i bot.",
+      tags: ["party", "carte"] },
     { slug: "chill-rider", title: "Chill Rider", genre: "avventura", version: "1.0.0",
       desc: "Consegne in bici con il cestino di fiori, in città sempre diverse viste dall'alto. Ritiri dai negozi e consegni prima che scada il tempo, con la radio lo-fi accesa.",
       tags: ["avventura", "consegne"] },
   ];
   const GENRES = [
     ["tutti", "Tutti"], ["avventura", "Avventura"], ["zen", "Zen"],
-    ["platform", "Platform & arcade"], ["crafting", "Crafting"],
+    ["platform", "Platform & arcade"], ["logica", "Logica"], ["party", "Party"], ["crafting", "Crafting"],
   ];
 
   const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -173,7 +185,7 @@
         <div class="rel" data-slug="${g.slug}">${g.version ? `<span class="ver">v${esc(g.version.replace(/^v/, ""))}</span>` : ""}</div>
         <div class="meta">
           <div class="tags">${g.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-          ${play ? `<a class="code" href="${repo}">codice ↗</a>` : `<span class="play">presto online</span>`}
+          ${!play ? `<span class="play">presto online</span>` : g.private ? "" : `<a class="code" href="${repo}">codice ↗</a>`}
         </div>
       </div>
     </article>`;
